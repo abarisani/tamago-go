@@ -83,8 +83,6 @@ var contexts = []*build.Context{
 	{GOOS: "openbsd", GOARCH: "386"},
 	{GOOS: "openbsd", GOARCH: "amd64", CgoEnabled: true},
 	{GOOS: "openbsd", GOARCH: "amd64"},
-	{GOOS: "tamago", GOARCH: "arm", CgoEnabled: true},
-	{GOOS: "tamago", GOARCH: "arm"},
 }
 
 // simdContexts are additional contexts in which only the simd packages
