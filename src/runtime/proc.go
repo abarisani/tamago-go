@@ -6644,7 +6644,7 @@ var forcegcperiod int64 = 2 * 60 * 1e9
 // haveSysmon indicates whether there is sysmon thread support.
 //
 // No threads on WebAssembly yet, so no sysmon.
-const haveSysmon = GOARCH != "wasm" && GOARCH != "wasm32"
+const haveSysmon = GOARCH != "wasm" && GOARCH != "wasm32" && GOOS != "tamago"
 
 // Always runs without a P, so write barriers are not allowed.
 //
