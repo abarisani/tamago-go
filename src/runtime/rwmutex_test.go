@@ -48,8 +48,8 @@ func doTestParallelReaders(numReaders int) {
 }
 
 func TestParallelRWMutexReaders(t *testing.T) {
-	if GOARCH == "wasm" || GOARCH == "wasm32" {
-		t.Skip("wasm has no threads yet")
+	if GOARCH == "wasm" || GOARCH == "wasm32" || GOOS == "tamago" {
+		t.Skip("wasm/tamago has no threads yet")
 	}
 	defer GOMAXPROCS(GOMAXPROCS(-1))
 	// If runtime triggers a forced GC during this test then it will deadlock,

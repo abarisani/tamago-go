@@ -166,8 +166,8 @@ func TestHugeGCInfo(t *testing.T) {
 }
 
 func TestPeriodicGC(t *testing.T) {
-	if runtime.GOARCH == "wasm" || runtime.GOARCH == "wasm32" {
-		t.Skip("no sysmon on wasm yet")
+	if runtime.GOARCH == "wasm" || runtime.GOARCH == "wasm32" || runtime.GOOS == "tamago" {
+		t.Skip("no sysmon on wasm/tamago yet")
 	}
 
 	// Make sure we're not in the middle of a GC.
