@@ -8,6 +8,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"internal/diff"
+	"internal/testenv"
 	"path/filepath"
 	"reflect"
 	"runtime"
@@ -22,6 +23,12 @@ func init() {
 }
 
 func TestIndex(t *testing.T) {
+	if !testenv.HasSrc() {
+		// Tests run in a limited file system and we do not
+		// provide access to every source file.
+		t.Skipf("skipping on %s/%s, missing full GOROOT", runtime.GOOS, runtime.GOARCH)
+	}
+
 	src := filepath.Join(runtime.GOROOT(), "src")
 	checkPkg := func(t *testing.T, m *Module, pkg string, data []byte) {
 		p := m.Package(pkg)

@@ -132,6 +132,10 @@ func TestSmhasherAppendedZeros(t *testing.T) {
 
 // All 0-3 byte strings have distinct hashes.
 func TestSmhasherSmallKeys(t *testing.T) {
+	if runtime.GOOS == "tamago" {
+		t.Skip("Too slow on " + runtime.GOOS)
+	}
+
 	testenv.ParallelOn64Bit(t)
 	h := newHashSet()
 	var b [3]byte
@@ -171,6 +175,9 @@ func TestSmhasherZeros(t *testing.T) {
 func TestSmhasherTwoNonzero(t *testing.T) {
 	if a := runtime.GOARCH; a == "wasm" || a == "wasm32" {
 		t.Skipf("Too slow on %s", a)
+	}
+	if runtime.GOOS == "tamago" {
+		t.Skip("Too slow on tamago")
 	}
 	if testing.Short() {
 		t.Skip("Skipping in short mode")
@@ -245,6 +252,9 @@ func TestSmhasherSparse(t *testing.T) {
 	if a := runtime.GOARCH; a == "wasm" || a == "wasm32" {
 		t.Skipf("Too slow on %s", a)
 	}
+	if runtime.GOOS == "tamago" {
+		t.Skip("Too slow on tamago")
+	}
 	if testing.Short() {
 		t.Skip("Skipping in short mode")
 	}
@@ -284,6 +294,9 @@ func setbits(h *hashSet, b []byte, i int, k int) {
 func TestSmhasherPermutation(t *testing.T) {
 	if a := runtime.GOARCH; a == "wasm" || a == "wasm32" {
 		t.Skipf("Too slow on %s", a)
+	}
+	if runtime.GOOS == "tamago" {
+		t.Skip("Too slow on tamago")
 	}
 	if testing.Short() {
 		t.Skip("Skipping in short mode")
@@ -352,6 +365,9 @@ func (k *bytesKey) name() string {
 func TestSmhasherAvalanche(t *testing.T) {
 	if a := runtime.GOARCH; a == "wasm" || a == "wasm32" {
 		t.Skipf("Too slow on %s", a)
+	}
+	if runtime.GOOS == "tamago" {
+		t.Skip("Too slow on tamago")
 	}
 	if testing.Short() {
 		t.Skip("Skipping in short mode")
@@ -427,6 +443,9 @@ func TestSmhasherWindowed(t *testing.T) {
 func windowed(t *testing.T, k key) {
 	if a := runtime.GOARCH; a == "wasm" || a == "wasm32" {
 		t.Skipf("Too slow on %s", a)
+	}
+	if runtime.GOOS == "tamago" {
+		t.Skip("Too slow on tamago")
 	}
 	if testing.Short() {
 		t.Skip("Skipping in short mode")
