@@ -1113,7 +1113,7 @@ func TestCVE202228131(t *testing.T) {
 }
 
 func TestCVE202230633(t *testing.T) {
-	if testing.Short() || runtime.GOARCH == "wasm" || runtime.GOARCH == "wasm32" {
+	if testing.Short() || runtime.GOARCH == "wasm" || runtime.GOARCH == "wasm32" || runtime.GOOS == "tamago" {
 		t.Skip("test requires significant memory")
 	}
 	defer func() {
