@@ -1078,9 +1078,10 @@ func (t *tester) registerTests() {
 		t.registerRaceTests()
 	}
 
+
 	// These tests will be skipped as part of the initial go test std cmd invocation for
 	// js and wasip1 and need to be run on the host. Register them specially here.
-	if !t.compileOnly && (goos == "js" || goos == "wasip1") {
+	if !t.compileOnly && (goos == "js" || goos == "wasip1" || goos =="tamago") {
 		t.registerTest("../test",
 			&goTest{
 				variant:   "host",
