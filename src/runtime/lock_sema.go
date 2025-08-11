@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-//go:build aix || darwin || netbsd || openbsd || plan9 || solaris || windows
+//go:build aix || darwin || netbsd || openbsd || plan9 || solaris || windows || tamago
 
 package runtime
 
@@ -176,12 +176,6 @@ func notetsleepg(n *note, ns int64) bool {
 	exitsyscall()
 	return ok
 }
-
-func beforeIdle(int64, int64) (*g, bool) {
-	return nil, false
-}
-
-func checkTimeouts() {}
 
 // stealRunnextSleep sleeps for up to ns nanoseconds (plus the OS's timer
 // slack). If a stop-the-world is pending, it does not sleep at all.

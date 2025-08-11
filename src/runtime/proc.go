@@ -185,7 +185,9 @@ func main() {
 	// Those can arrange for main.main to run in the main thread
 	// by calling runtime.LockOSThread during initialization
 	// to preserve the lock.
-	lockOSThread()
+	if GOOS != "tamago" {
+		lockOSThread()
+	}
 
 	if mp != &m0 {
 		throw("runtime.main not on m0")
@@ -2963,7 +2965,7 @@ func newm(fn func(), pp *p, id int64) {
 	mp := allocm(pp, fn, id)
 	mp.nextp.set(pp)
 	mp.sigmask = initSigmask
-	if gp := getg(); gp != nil && gp.m != nil && (gp.m.lockedExt != 0 || gp.m.incgo) && GOOS != "plan9" {
+	if gp := getg(); gp != nil && gp.m != nil && (gp.m.lockedExt != 0 || gp.m.incgo) && (GOOS != "plan9" && GOOS != "tamago") {
 		// We're on a locked M or a thread that may have been
 		// started by C. The kernel state of this thread may
 		// be strange (the user may have locked it for that
@@ -5839,6 +5841,9 @@ func UnlockOSThread() {
 
 //go:nosplit
 func unlockOSThread() {
+	if GOOS == "tamago" {
+		return // no OS under tamago
+	}
 	gp := getg()
 	if gp.m.lockedInt == 0 {
 		systemstack(badunlockosthread)

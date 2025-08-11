@@ -132,10 +132,6 @@ func TestSmhasherAppendedZeros(t *testing.T) {
 
 // All 0-3 byte strings have distinct hashes.
 func TestSmhasherSmallKeys(t *testing.T) {
-	if runtime.GOOS == "tamago" {
-		t.Skip("Too slow on " + runtime.GOOS)
-	}
-
 	testenv.ParallelOn64Bit(t)
 	h := newHashSet()
 	var b [3]byte

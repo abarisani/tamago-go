@@ -184,7 +184,7 @@ func TestSmhasherAppendedZeros(t *testing.T) {
 
 // All 0-3 byte strings have distinct hashes.
 func TestSmhasherSmallKeys(t *testing.T) {
-	if race.Enabled || GOOS == "tamago" {
+	if race.Enabled {
 		t.Skip("Too long for race mode")
 	}
 	testenv.ParallelOn64Bit(t)
