@@ -8,6 +8,7 @@ package simd_test
 
 import (
 	"fmt"
+	"runtime"
 	"simd/archsimd"
 	"sync"
 	"testing"
@@ -145,9 +146,18 @@ func TestTranspose8(t *testing.T) {
 
 }
 
-const BIG = 20000
+var bigMatrix [][]int32
 
-var bigMatrix = makeMatrixLazy(BIG)
+func init() {
+	BIG = 20000
+
+	if runtime.GOOS == "tamago" {
+		// virtual memory is limited
+		bigMatrix = makeMatrixLazy(BIG / 100)
+	} else {
+		bigMatrix = makeMatrixLazy(BIG)
+	}
+}
 
 // 9x9 is smallest matrix with diagonal and off-diagonal tiles, plus a fringe.
 var nineMatrix = makeMatrixLazy(9)
