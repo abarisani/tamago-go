@@ -502,6 +502,7 @@ var (
 	GORESTRICTEDBUILD, GORESTRICTEDBUILDChanged = EnvOrAndChanged("GORESTRICTEDBUILD", "0")
 	GOVCS                                       = Getenv("GOVCS")
 	GOAUTH, GOAUTHChanged                       = EnvOrAndChanged("GOAUTH", "netrc")
+	GOOSPKG                                     = Getenv("GOOSPKG")
 )
 
 // RestrictedBuild reports whether GORESTRICTEDBUILD=1 is active for 'go build'.
