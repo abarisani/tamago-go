@@ -75,6 +75,9 @@ var depsRules = `
 	internal/strconv < simd/internal/simdfmt;
 	internal/cpu, simd/internal/simdfmt < simd/archsimd;
 
+	unsafe
+	< runtime/goos;
+
 	# RUNTIME is the core runtime group of packages, all of them very light-weight.
 	internal/abi,
 	internal/chacha8rand,
@@ -91,6 +94,7 @@ var depsRules = `
 	math/bits,
 	structs,
 	simd/archsimd
+	runtime/goos,
 	< internal/bytealg
 	< internal/stringslite
 	< internal/unsafeheader
