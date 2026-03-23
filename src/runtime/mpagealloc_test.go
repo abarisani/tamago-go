@@ -168,7 +168,7 @@ func TestPageAllocGrow(t *testing.T) {
 	// Disable these tests on iOS since we have a small address space.
 	// See #46860.
 	// OpenBSD/arm64 has a 39-bit address space.
-	if PageAlloc64Bit != 0 && GOOS != "ios" && !(GOOS == "openbsd" && GOARCH == "arm64") {
+	if PageAlloc64Bit != 0 && GOOS != "ios" && !(GOOS == "openbsd" && GOARCH == "arm64") && GOOS != "tamago" {
 		tests["ExtremelyDiscontiguous"] = test{
 			chunks: []ChunkIdx{
 				BaseChunkIdx,
@@ -578,7 +578,7 @@ func TestPageAllocAlloc(t *testing.T) {
 	// Disable these tests on iOS since we have a small address space.
 	// See #46860.
 	// OpenBSD/arm64 also has a small address space
-	if PageAlloc64Bit != 0 && GOOS != "ios" && !(GOOS == "openbsd" && GOARCH == "arm64") {
+	if PageAlloc64Bit != 0 && GOOS != "ios" && !(GOOS == "openbsd" && GOARCH == "arm64") && GOOS != "tamago" {
 		const chunkIdxBigJump = 0x100000 // chunk index offset which translates to O(TiB)
 
 		// This test attempts to trigger a bug wherein we look at unmapped summary

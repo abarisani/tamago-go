@@ -9,10 +9,6 @@
 // pointer always has its top 32 bits as zero, so the effective heap address
 // space is only 2^32 bytes in size (see heapAddrBits).
 
-// tamago is treated as a 32-bit architecture for the purposes of the page
-// allocator, even though it has 64-bit pointers. This is to reduce heap
-// allocation requirements.
-
 package runtime
 
 import (
