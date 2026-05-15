@@ -1009,6 +1009,9 @@ func TestLockOSThreadNesting(t *testing.T) {
 	if runtime.GOARCH == "wasm" || runtime.GOARCH == "wasm32" || runtime.GOOS == "tamago" {
 		t.Skip("no threads on wasm/tamago yet")
 	}
+	if runtime.GOOS == "tamago" {
+		t.Skip("Ms are bound to P on tamago")
+	}
 
 	go func() {
 		e, i := runtime.LockOSCounts()

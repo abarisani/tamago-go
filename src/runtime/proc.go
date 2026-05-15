@@ -186,9 +186,7 @@ func main() {
 	// Those can arrange for main.main to run in the main thread
 	// by calling runtime.LockOSThread during initialization
 	// to preserve the lock.
-	if GOOS != "tamago" {
-		lockOSThread()
-	}
+	lockOSThread()
 
 	if mp != &m0 {
 		throw("runtime.main not on m0")
@@ -2087,11 +2085,6 @@ func mexit(osStack bool) {
 		sched.nmfreed++
 		checkdead()
 		unlock(&sched.lock)
-
-		if goos_overlay.Exit != nil {
-			goos_overlay.Exit(0)
-		}
-
 		mPark()
 		throw("locked m0 woke up")
 	}
@@ -5892,7 +5885,7 @@ func UnlockOSThread() {
 //go:nosplit
 func unlockOSThread() {
 	if GOOS == "tamago" {
-		return // no OS under tamago
+		return // Ms are bound to P on tamago
 	}
 	gp := getg()
 	if gp.m.lockedInt == 0 {
