@@ -2998,6 +2998,7 @@ func newm(fn func(), pp *p, id int64) {
 		}
 
 		lock(&sched.lock)
+		sched.mnext--
 		pidleput(pp, 0)
 		unlock(&sched.lock)
 
