@@ -52,7 +52,7 @@ import (
 	"internal/goos"
 	"internal/runtime/atomic"
 	"internal/runtime/gc"
-	goos_overlay "runtime/goos"
+	"internal/runtime/goospkg"
 	"unsafe"
 )
 
