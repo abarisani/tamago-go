@@ -218,7 +218,7 @@ const (
 	// to a 48-bit address space like every other arm64 platform.
 	//
 	// WebAssembly currently has a limit of 4GB linear memory.
-	heapAddrBits = (1-goos.IsTamago)*((_64bit*(1-goarch.IsWasm)*(1-goos.IsIos*goarch.IsArm64))*48 + (1-_64bit+goarch.IsWasm)*(32-(goarch.IsMips+goarch.IsMipsle)) + 40*goos.IsIos*goarch.IsArm64) + (goospkg.HeapAddrBits*goos.IsTamago)
+	heapAddrBits = (1-goos.IsTamago)*((_64bit*(1-goarch.IsWasm)*(1-goos.IsIos*goarch.IsArm64))*48+(1-_64bit+goarch.IsWasm)*(32-(goarch.IsMips+goarch.IsMipsle))+40*goos.IsIos*goarch.IsArm64) + (goospkg.HeapAddrBits * goos.IsTamago)
 
 	// maxAlloc is the maximum size of an allocation. On 64-bit,
 	// it's theoretically possible to allocate 1<<heapAddrBits bytes. On
@@ -327,7 +327,7 @@ const (
 	//
 	// On other platforms, the user address space is contiguous
 	// and starts at 0, so no offset is necessary.
-	arenaBaseOffset = (1-goos.IsTamago)*(0xffff800000000000*goarch.IsAmd64 + 0x0a00000000000000*goos.IsAix) + (goospkg.ArenaBaseOffset)*goos.IsTamago
+	arenaBaseOffset = (1-goos.IsTamago)*(0xffff800000000000*goarch.IsAmd64+0x0a00000000000000*goos.IsAix) + (goospkg.ArenaBaseOffset)*goos.IsTamago
 	// A typed version of this constant that will make it into DWARF (for viewcore).
 	arenaBaseOffsetUintptr = uintptr(arenaBaseOffset)
 

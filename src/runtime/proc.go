@@ -907,7 +907,7 @@ func schedinit() {
 		randinit() // must run before mallocinit
 	}
 	mallocinit()
-	if! randomizeHeapBase {
+	if !randomizeHeapBase {
 		randinit() // must run before alginit, mcommoninit
 	}
 
