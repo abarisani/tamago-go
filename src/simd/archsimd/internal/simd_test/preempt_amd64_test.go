@@ -21,8 +21,8 @@ import (
 )
 
 func TestAsyncPreemptSIMD(t *testing.T) {
-	if runtime.GOOS == "plan9" {
-		t.Skip("asynchronous preemption not supported on plan9")
+	if a := runtime.GOOS; a == "plan9" || a == "tamago" {
+		t.Skipf("asynchronous preemption not supported on %s", a)
 	}
 	if strings.Contains(os.Getenv("GODEBUG"), "asyncpreemptoff=1") {
 		t.Skip("asynchronous preemption disabled via GODEBUG")
