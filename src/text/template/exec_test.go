@@ -1895,7 +1895,7 @@ func TestExecutePanicDuringCall(t *testing.T) {
 
 	// tamago does not yet handle signals under testing
 	if runtime.GOOS == "tamago" {
-		tests = tests[len(tests)-2:]
+		tests = append(tests[:6], tests[8:]...)
 	}
 
 	for _, tc := range tests {

@@ -2437,7 +2437,7 @@ func abiToVer(abi uint16, localSymVersion int) int {
 
 // A list of blocked linknames. Some linknames are allowed only
 // in specific packages. This maps symbol names to allowed packages.
-// If a name is not in this map, it is allowed if the definition
+// If a name is not in this map, it is allowed iff the definition
 // has a linkname (push).
 // If a name is in this map, it is allowed only in listed packages,
 // even if it has a linknamed definition.

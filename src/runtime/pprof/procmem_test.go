@@ -66,6 +66,15 @@ func TestProcmemProfileDisabled(t *testing.T) {
 }
 
 func TestProcmemProfileStructure(t *testing.T) {
+	if runtime.GOOS == "tamago" {
+		// With a single P the first heap sampling point is fixed, and
+		// may be too far away for any allocation to have been sampled
+		// yet. The profile then has no heap samples, so make an
+		// allocation large enough to always be sampled.
+		live := make([]byte, 16<<20)
+		defer runtime.KeepAlive(live)
+	}
+
 	// Do a GC so we have heap metrics
 	runtime.GC()
 	var buf bytes.Buffer

@@ -73,6 +73,6 @@ done:
 	RET
 
 // func SystemStack(func())
-TEXT internal∕runtime∕goospkg·SystemStack(SB),NOSPLIT,$0-1
+TEXT internal∕runtime∕goospkg·SystemStack(SB),NOSPLIT|NOFRAME,$0-8
 	JMP	runtime·systemstack(SB)
 	RET
