@@ -30,7 +30,7 @@ const (
 
 const (
 	ramStart       uint = 0x80000000
-	ramSize        uint = 0x20000000 // 512MB
+	ramSize        uint = 0x40000000 // 1GiB
 	ramStackOffset uint = 0x100
 )
 
