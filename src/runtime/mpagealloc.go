@@ -63,7 +63,7 @@ const (
 	// size (see heapArenaBytes).
 	pallocChunkPages    = 1 << logPallocChunkPages
 	pallocChunkBytes    = pallocChunkPages * pageSize
-	logPallocChunkPages = 9*(1-goarch.IsWasm|goarch.IsWasm32)*(1-goos.IsTamago) + 6*(goarch.IsWasm|goarch.IsWasm32) + goos.IsTamago*goospkg.LogPallocChunkPages
+	logPallocChunkPages = (1-goos.IsTamago)*(9*(1-(goarch.IsWasm|goarch.IsWasm32)) + 6*(goarch.IsWasm|goarch.IsWasm32)) + goos.IsTamago*goospkg.LogPallocChunkPages
 	logPallocChunkBytes = logPallocChunkPages + gc.PageShift
 
 	// The number of radix bits for each level.

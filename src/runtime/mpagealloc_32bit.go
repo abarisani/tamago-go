@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-//go:build 386 || arm || mips || mipsle || wasm || wasm32 || (gccgo && (ppc || s390)) || tamago
+//go:build 386 || arm || mips || mipsle || wasm || wasm32 || (gccgo && (ppc || s390))
 
 // GOARCH=wasm is treated as a 32-bit architecture for the purposes of the page
 // allocator, even though it has 64-bit pointers. This is because any wasm

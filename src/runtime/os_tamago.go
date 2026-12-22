@@ -230,7 +230,7 @@ func semawakeup(mp *m) {
 
 const preemptMSupported = false
 
-func preemptM(mp *m) {}
+func preemptM(gp *g) {}
 
 func minit() {
 	if goospkg.ProcID == nil {

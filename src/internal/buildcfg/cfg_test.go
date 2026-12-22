@@ -5,6 +5,7 @@
 package buildcfg
 
 import (
+	"internal/testenv"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -239,6 +240,7 @@ func TestIsFIPSVersion(t *testing.T) {
 			t.Errorf("isFIPSVersion(%q) = true, want false", s)
 		}
 	}
+	testenv.MustHaveSource(t)
 	// all snapshots and aliases in lib/fips140
 	entries, err := os.ReadDir(filepath.Join(runtime.GOROOT(), "lib/fips140"))
 	if err != nil {

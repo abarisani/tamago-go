@@ -265,6 +265,9 @@ func TestCounterValueConcurrentWithAdd(t *testing.T) {
 	if a := runtime.GOARCH; a == "wasm" || a == "wasm32" {
 		t.Skipf("skipping on %s: the spinning reader is never preempted", a)
 	}
+	if a := runtime.GOOS; a == "tamago" {
+		t.Skipf("skipping on %s: the spinning reader is never preempted", a)
+	}
 	const phase = 1000
 	procs := runtime.GOMAXPROCS(0)
 	var c sync.Counter[int64]

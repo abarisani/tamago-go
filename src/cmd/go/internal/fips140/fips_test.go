@@ -232,6 +232,8 @@ func TestVerifyZipSum(t *testing.T) {
 }
 
 func TestAliases(t *testing.T) {
+	testenv.MustHaveSource(t)
+
 	lib := filepath.Join(testenv.GOROOT(t), "lib/fips140")
 	txts, err := filepath.Glob(filepath.Join(lib, "*.txt"))
 	if err != nil {

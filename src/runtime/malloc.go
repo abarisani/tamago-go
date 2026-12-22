@@ -195,12 +195,12 @@ const (
 	// logHeapArenaBytes is log_2 of heapArenaBytes. For clarity,
 	// prefer using heapArenaBytes where possible (we need the
 	// constant to compute some other constants).
-	logHeapArenaBytes = (6+20)*(_64bit*(1-goos.IsWindows)*(1-goarch.IsWasm)*(1-goos.IsTamago)*(1-goos.IsIos*goarch.IsArm64)*(1-goos.IsOpenbsd*goarch.IsArm64)) +
+	logHeapArenaBytes = (1-goos.IsTamago)*((6+20)*(_64bit*(1-goos.IsWindows)*(1-goarch.IsWasm)*(1-goos.IsIos*goarch.IsArm64)*(1-goos.IsOpenbsd*goarch.IsArm64)) +
 		(2+20)*(_64bit*goos.IsWindows+goarch.IsArm64*goos.IsOpenbsd) +
 		(2+20)*((1-_64bit)*(1-goarch.IsWasm32)) +
 		(9+10)*(goarch.IsWasm|goarch.IsWasm32) +
-		(2+20)*(_64bit*-goos.IsTamago) +
-		(2+20)*goos.IsIos*goarch.IsArm64
+		(2+20)*goos.IsIos*goarch.IsArm64) +
+		goospkg.LogHeapArenaBytes*goos.IsTamago
 
 	// heapArenaBitmapWords is the size of each heap arena's bitmap in uintptrs.
 	heapArenaBitmapWords = heapArenaWords / (8 * goarch.PtrSize)

@@ -387,7 +387,7 @@ func TestUPKIRevocationDirectories(t *testing.T) {
 // a temporary cache. It is not parallel because it sets the environment.
 func TestUPKIRevocationDefaultDiscovery(t *testing.T) {
 	switch runtime.GOOS {
-	case "windows", "darwin", "ios", "plan9":
+	case "windows", "darwin", "ios", "plan9", "tamago":
 		t.Skipf("os.UserCacheDir does not honor XDG_CACHE_HOME on %s", runtime.GOOS)
 	}
 
@@ -454,7 +454,7 @@ func setTLSUPKIUserCache(t *testing.T, chain tlsUPKITestChain) {
 // the environment.
 func TestUPKIRevocationGODEBUG(t *testing.T) {
 	switch runtime.GOOS {
-	case "windows", "darwin", "ios", "plan9":
+	case "windows", "darwin", "ios", "plan9", "tamago":
 		t.Skipf("os.UserCacheDir does not honor XDG_CACHE_HOME on %s", runtime.GOOS)
 	}
 

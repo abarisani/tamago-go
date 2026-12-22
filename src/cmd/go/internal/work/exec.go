@@ -3163,7 +3163,7 @@ func (b *Builder) compilerCmd(compiler []string, incdir, workdir string) []strin
 	// gcc-4.5 and beyond require explicit "-pthread" flag
 	// for multithreading with pthread library.
 	if cfg.BuildContext.CgoEnabled == build.CgoEnabled {
-		a = append(a, "-mthreads")
+		a = append(a, "-pthread")
 	}
 
 	if cfg.Goos == "aix" {
