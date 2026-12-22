@@ -146,18 +146,18 @@ func TestTranspose8(t *testing.T) {
 
 }
 
-var bigMatrix [][]int32
-
 func init() {
-	BIG = 20000
+	big := 20000
 
 	if runtime.GOOS == "tamago" {
 		// virtual memory is limited
-		bigMatrix = makeMatrixLazy(BIG / 100)
+		bigMatrix = makeMatrixLazy(big / 100)
 	} else {
-		bigMatrix = makeMatrixLazy(BIG)
+		bigMatrix = makeMatrixLazy(big)
 	}
 }
+
+var bigMatrix func() [][]int32
 
 // 9x9 is smallest matrix with diagonal and off-diagonal tiles, plus a fringe.
 var nineMatrix = makeMatrixLazy(9)

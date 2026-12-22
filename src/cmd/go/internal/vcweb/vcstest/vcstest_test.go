@@ -137,7 +137,7 @@ func TestScripts(t *testing.T) {
 		if err != nil {
 			return err
 		}
-		if filepath.Ext(rel) != "txt" {
+		if filepath.Ext(rel) != ".txt" {
 			return nil
 		}
 

@@ -47,7 +47,7 @@ func TestMain(m *testing.M) {
 		fmt.Fprintln(os.Stderr, "skipping test: 32-bit machines lack sufficient memory")
 		os.Exit(0)
 	}
-	if runtime.GOARCH == "wasm" {
+	if runtime.GOARCH == "wasm" || runtime.GOOS == "tamago" {
 		fmt.Fprintln(os.Stderr, "skipping test: can't execve on wasm")
 		os.Exit(0)
 	}
