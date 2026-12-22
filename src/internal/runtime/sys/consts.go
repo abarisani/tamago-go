@@ -7,6 +7,7 @@ package sys
 import (
 	"internal/goarch"
 	"internal/goos"
+	"internal/runtime/goospkg"
 )
 
 // AIX and OpenBSD require a larger stack for syscalls.
@@ -102,10 +103,11 @@ const is64bit = goarch.PtrSize / 8
 //
 // OpenBSD/arm64 is limited to 39 bits, according to:
 // https://github.com/openbsd/src/blob/65a9769f762528944cb8c228592381427b188551/sys/arch/arm64/include/vmparam.h#L93
-const HeapAddrBits = (is64bit*(1-goarch.IsWasm)*(1-goos.IsIos*goarch.IsArm64)*(1-goos.IsOpenbsd*goarch.IsArm64))*48 +
+const HeapAddrBits = (1-goos.IsTamago)*((is64bit*(1-goarch.IsWasm)*(1-goos.IsIos*goarch.IsArm64)*(1-goos.IsOpenbsd*goarch.IsArm64))*48 +
 	(1-is64bit+goarch.IsWasm)*(32-(goarch.IsMips+goarch.IsMipsle)) +
 	40*goos.IsIos*goarch.IsArm64 +
-	39*goos.IsOpenbsd*goarch.IsArm64
+	39*goos.IsOpenbsd*goarch.IsArm64) +
+	goospkg.HeapAddrBits * goos.IsTamago
 
 // MaxAlloc is the maximum size of an allocation. On 64-bit,
 // it's theoretically possible to allocate 1<<HeapAddrBits bytes. On
